@@ -15,12 +15,13 @@ ESTRUTURA PRINCIPAL
 - sw.js: cache offline
 - offline.html: fallback de navegação offline
 
-VERSÃO DE MANUTENÇÃO PWA V9
-- Cache atualizado para tiki-trail-v9.
-- Pré-cache do shell principal e dos sprite sheets integrados.
-- Personagens, inimigos, chefes, objetos, checkpoints e tiles passam a estar disponíveis offline após a instalação bem-sucedida do cache.
-- Recursos same-origin carregados posteriormente também são armazenados em cache.
-- Navegação usa rede primeiro e recorre à cópia armazenada quando não há conexão.
+VERSÃO DE MANUTENÇÃO PWA V10
+- Cache atualizado para tiki-trail-v10.
+- A instalação pré-armazena apenas o shell essencial: HTML, CSS, JavaScript, manifest, ícones e sprite do jogador.
+- Os sprite sheets integrados e outros recursos same-origin são armazenados sob demanda quando solicitados.
+- Essa mudança evita obrigar o primeiro acesso a baixar todos os sprite sheets para concluir a instalação do PWA.
+- Recursos já carregados e armazenados continuam disponíveis offline; sprites de fases ainda não visitadas podem exigir uma primeira conexão.
+- A navegação usa rede primeiro e recorre à cópia armazenada quando não há conexão.
 - Ao ativar a nova versão, caches antigos com prefixo tiki-trail- são removidos.
 
 RENDERIZAÇÃO
@@ -33,5 +34,5 @@ GITHUB PAGES
 - Os caminhos de CSS, JavaScript, ícones e assets são relativos, compatíveis com publicação em subpasta do GitHub Pages.
 
 VALIDAÇÃO
-- A revisão de arquivos confirma que todos os caminhos listados no cache correspondem a arquivos existentes no repositório.
-- A execução real do jogo em navegador, incluindo colisões, controles e instalação em dispositivos, ainda deve ser validada após a publicação.
+- A revisão de arquivos confirma que os caminhos do shell essencial existem no repositório.
+- A execução real do jogo em navegador, incluindo colisões, controles, instalação em dispositivos e funcionamento offline, ainda deve ser validada após a publicação.
