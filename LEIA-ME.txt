@@ -1,29 +1,37 @@
 TIKI TRAIL
 
-Projeto web/PWA de plataforma 2D tropical, organizado para funcionar diretamente no GitHub Pages.
+Jogo de plataforma 2D tropical para navegador, preparado para GitHub Pages e instalação como PWA.
 
 ESTRUTURA PRINCIPAL
-- index.html na raiz
-- assets/css/game.css
-- assets/js/game.bundle.js
-- assets/js/render-fix-v7.js
-- assets/js/pwa.js
-- assets/sprites/player-32bit.webp
-- assets/sprites/integrated/ com os sprite sheets atuais
-- assets/icons/
-- manifest.webmanifest
-- sw.js
-- offline.html
+- index.html: entrada do jogo
+- assets/css/game.css: estilos e interface
+- assets/js/game.bundle.js: jogo e lógica principal
+- assets/js/render-fix-v8.js: correções de alinhamento visual
+- assets/js/pwa.js: instalação e registro do Service Worker
+- assets/sprites/player-32bit.webp: sprite do jogador
+- assets/sprites/integrated/: sprite sheets integrados
+- assets/icons/: ícones PWA
+- manifest.webmanifest: metadados de instalação
+- sw.js: cache offline
+- offline.html: fallback de navegação offline
 
-ATUALIZACAO v7
-- Corrigido o desenho das plataformas para separar visual e colisao.
-- O sprite de piso nao e mais esticado pela altura inteira dos colliders.
-- O corpo das plataformas usa novamente o renderer procedural original e o sprite funciona apenas como acabamento da superficie.
-- Armadilhas de espinhos agora usam o mesmo Y fisico da colisao e crescem para cima.
-- O personagem teve ajuste visual de 4 px para os pes coincidirem melhor com a superficie fisica.
-- Guard e Lantern Hunter tiveram o ponto visual de apoio no chao corrigido.
-- Frames de sprites duplicados foram removidos da publicacao; permanecem apenas os sprite sheets usados pelo jogo.
-- Cache PWA atualizado para tiki-trail-v7.
+VERSÃO DE MANUTENÇÃO PWA V9
+- Cache atualizado para tiki-trail-v9.
+- Pré-cache do shell principal e dos sprite sheets integrados.
+- Personagens, inimigos, chefes, objetos, checkpoints e tiles passam a estar disponíveis offline após a instalação bem-sucedida do cache.
+- Recursos same-origin carregados posteriormente também são armazenados em cache.
+- Navegação usa rede primeiro e recorre à cópia armazenada quando não há conexão.
+- Ao ativar a nova versão, caches antigos com prefixo tiki-trail- são removidos.
+
+RENDERIZAÇÃO
+- O index.html carrega render-fix-v8.js depois do bundle principal.
+- O patch v8 mantém o renderer procedural original para plataformas e armadilhas, evitando desenhar tiles grandes fora da geometria física.
+- O patch também ajusta o apoio visual do jogador e de inimigos terrestres.
 
 GITHUB PAGES
-O index.html fica na raiz do repositorio. Todos os caminhos de CSS, JavaScript, icones e assets usam caminhos relativos compativeis com GitHub Pages.
+- index.html fica na raiz.
+- Os caminhos de CSS, JavaScript, ícones e assets são relativos, compatíveis com publicação em subpasta do GitHub Pages.
+
+VALIDAÇÃO
+- A revisão de arquivos confirma que todos os caminhos listados no cache correspondem a arquivos existentes no repositório.
+- A execução real do jogo em navegador, incluindo colisões, controles e instalação em dispositivos, ainda deve ser validada após a publicação.
