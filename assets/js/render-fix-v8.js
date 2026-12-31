@@ -216,5 +216,6 @@
     }
     ctx.restore();
   };
-\n  console.info("[Tiki Trail] render-fix-v13 ativo");
+
+  console.info("[Tiki Trail] render-fix-v13 ativo");
 })();
