@@ -1,11 +1,11 @@
 "use strict";
 
 /*
- * Tiki Trail — cache v11
+ * Tiki Trail — cache v12
  * Shell essencial pré-armazenado; sprites e demais recursos same-origin
  * entram no cache sob demanda.
  */
-const CACHE_VERSION = "tiki-trail-v11";
+const CACHE_VERSION = "tiki-trail-v12";
 
 const APP_SHELL = [
   "./",
