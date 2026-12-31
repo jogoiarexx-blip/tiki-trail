@@ -1,11 +1,11 @@
 "use strict";
 
 /*
- * Tiki Trail — cache v9
- * O shell e os sprite sheets são pré-armazenados para que a primeira abertura
- * offline não dependa de uma visita anterior a cada fase/personagem.
+ * Tiki Trail — cache v10
+ * Instala primeiro o shell essencial. Sprites e demais recursos same-origin
+ * entram no cache sob demanda, evitando uma instalação inicial muito pesada.
  */
-const CACHE_VERSION = "tiki-trail-v9";
+const CACHE_VERSION = "tiki-trail-v10";
 
 const APP_SHELL = [
   "./",
@@ -18,23 +18,7 @@ const APP_SHELL = [
   "./assets/js/pwa.js",
   "./assets/sprites/player-32bit.webp",
   "./assets/icons/icon-192.png",
-  "./assets/icons/icon-512.png",
-
-  // Personagens, inimigos, chefes, objetos, checkpoints e terrenos.
-  "./assets/sprites/integrated/checkpoint-sheet.png",
-  "./assets/sprites/integrated/coral-boss-sheet.png",
-  "./assets/sprites/integrated/crates-sheet.png",
-  "./assets/sprites/integrated/crystal-sheet.png",
-  "./assets/sprites/integrated/ember-boss-sheet.png",
-  "./assets/sprites/integrated/fruit-sheet.png",
-  "./assets/sprites/integrated/guard-sheet.png",
-  "./assets/sprites/integrated/lantern-hunter-sheet.png",
-  "./assets/sprites/integrated/moon-serpent-sheet.png",
-  "./assets/sprites/integrated/spike-sheet.png",
-  "./assets/sprites/integrated/storm-sentinel-sheet.png",
-  "./assets/sprites/integrated/swamp-hopper-sheet.png",
-  "./assets/sprites/integrated/tiles-sheet.png",
-  "./assets/sprites/integrated/wing-wasp-sheet.png"
+  "./assets/icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
