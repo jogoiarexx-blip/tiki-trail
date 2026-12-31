@@ -148,5 +148,73 @@
     ctx.restore();
   };
 
-  console.info("[Tiki Trail] render-fix-v12 ativo");
+
+  // V13: vegetação de fundo e pequenas transições orgânicas para a fase inicial.
+  // Tudo é puramente visual; a rotina original continua responsável pelo cenário.
+  const tikiDrawVinesBaseV13 = i_.prototype.drawVines;
+  i_.prototype.drawVines = function drawVinesJungleAmbience(ctx) {
+    tikiDrawVinesBaseV13.call(this, ctx);
+    if (this.selectedStage !== 1) return;
+
+    const start = Math.floor(this.cameraX / 240) * 240 - 240;
+    const end = this.cameraX + 1520;
+    ctx.save();
+    for (let wx = start; wx < end; wx += 240) {
+      const seed = Math.abs(Math.sin(wx * 0.013 + 1.7));
+      const top = 150 + seed * 150;
+      const side = seed > 0.5 ? 1 : -1;
+      // Cipós secundários finos, em planos de fundo.
+      ctx.strokeStyle = "rgba(20, 91, 62, .48)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(wx + 52, 0);
+      ctx.bezierCurveTo(wx + 62, top * .35, wx + 35, top * .72, wx + 52, top);
+      ctx.stroke();
+
+      // Folhagem em pequenos grupos, com espaçamento determinístico.
+      for (let k = 0; k < 3; k++) {
+        const lx = wx + 45 + k * 12;
+        const ly = top - k * 13;
+        ctx.fillStyle = k === 1 ? "rgba(76, 166, 91, .58)" : "rgba(39, 127, 79, .62)";
+        ctx.beginPath();
+        ctx.ellipse(lx + side * 8, ly, 12, 5, side * -.48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(161, 205, 105, .42)";
+        ctx.beginPath();
+        ctx.ellipse(lx + side * 8, ly - 1, 5, 1.5, side * -.48, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  };
+
+  const tikiDrawPlatformBaseV13 = i_.prototype.drawPlatform;
+  i_.prototype.drawPlatform = function drawPlatformTransitionFinish(ctx, platform) {
+    tikiDrawPlatformBaseV13.call(this, ctx, platform);
+    if (this.selectedStage !== 1 || !platform || platform.kind === "bridge" || platform.width < 80) return;
+    ctx.save();
+    const x = platform.x, y = platform.y, w = platform.width;
+    // Manchas alternadas de musgo: quebram a repetição sem cobrir o material base.
+    for (let px = x + 24; px < x + w - 12; px += 83) {
+      const seed = Math.abs(Math.sin(px * .091 + y * .047));
+      if (seed < .38) continue;
+      ctx.fillStyle = "rgba(119, 177, 87, .25)";
+      ctx.beginPath();
+      ctx.ellipse(px, y + 7, 8 + seed * 5, 2.5, seed * .25, 0, Math.PI * 2);
+      ctx.fill();
+      // Pequena flor/folha ocasional como ponto de leitura visual.
+      if (seed > .78) {
+        ctx.fillStyle = "rgba(239, 211, 139, .78)";
+        ctx.beginPath();
+        ctx.arc(px + 5, y + 2, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(58, 133, 76, .82)";
+        ctx.beginPath();
+        ctx.ellipse(px + 1, y + 5, 3.5, 1.7, -.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  };
+\n  console.info("[Tiki Trail] render-fix-v13 ativo");
 })();
