@@ -3,6 +3,10 @@
 (() => {
   const installButton = document.getElementById("pwa-install");
   const isWebOrigin = location.protocol === "http:" || location.protocol === "https:";
+  const userAgent = navigator.userAgent || "";
+  const isIOS =
+    /iPad|iPhone|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   let deferredInstallPrompt = null;
 
   const isStandalone = () =>
@@ -32,8 +36,6 @@
     });
   };
 
-  // file:// mode is kept intentionally playable by double click.
-  // PWA install/Service Worker are browser features that require http(s).
   if (!isWebOrigin) {
     hideInstallButton();
     return;
@@ -44,6 +46,9 @@
   manifest.href = "./manifest.webmanifest";
   document.head.appendChild(manifest);
 
+  // iOS não dispara beforeinstallprompt: oferece instruções próprias.
+  if (isIOS && !isStandalone()) showInstallButton();
+
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
     deferredInstallPrompt = event;
@@ -51,13 +56,28 @@
   });
 
   installButton?.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    try {
-      await deferredInstallPrompt.userChoice;
-    } finally {
+    if (deferredInstallPrompt) {
+      const promptEvent = deferredInstallPrompt;
       deferredInstallPrompt = null;
-      hideInstallButton();
+      try {
+        await promptEvent.prompt();
+        await promptEvent.userChoice;
+      } catch (error) {
+        console.warn("Tiki Trail: instalação não concluída.", error);
+      } finally {
+        hideInstallButton();
+      }
+      return;
+    }
+
+    if (isIOS) {
+      window.alert(
+        "Para instalar o Tiki Trail no iPhone ou iPad:\n\n" +
+        "1. Abra esta página no Safari.\n" +
+        "2. Toque no botão Compartilhar.\n" +
+        "3. Escolha “Adicionar à Tela de Início”.\n" +
+        "4. Confirme em “Adicionar”."
+      );
     }
   });
 

@@ -15,18 +15,20 @@ ESTRUTURA PRINCIPAL
 - sw.js: cache offline
 - offline.html: fallback de navegação offline
 
-VERSÃO DE MANUTENÇÃO PWA V10
-- Cache atualizado para tiki-trail-v10.
-- A instalação pré-armazena apenas o shell essencial: HTML, CSS, JavaScript, manifest, ícones e sprite do jogador.
-- Os sprite sheets integrados e outros recursos same-origin são armazenados sob demanda quando solicitados.
-- Essa mudança evita obrigar o primeiro acesso a baixar todos os sprite sheets para concluir a instalação do PWA.
-- Recursos já carregados e armazenados continuam disponíveis offline; sprites de fases ainda não visitadas podem exigir uma primeira conexão.
+VERSÃO PWA V11
+- Cache atualizado para tiki-trail-v11.
+- A instalação pré-armazena apenas o shell essencial.
+- Sprite sheets e demais recursos same-origin são armazenados sob demanda.
+- A primeira instalação fica mais leve; recursos já carregados continuam disponíveis offline.
+- O botão de instalação oferece instruções de “Adicionar à Tela de Início” no iPhone e iPad.
+- No Android e em navegadores compatíveis, utiliza o prompt nativo de instalação.
+- Metadados Apple foram adicionados para melhorar a experiência quando instalado no iOS.
 - A navegação usa rede primeiro e recorre à cópia armazenada quando não há conexão.
 - Ao ativar a nova versão, caches antigos com prefixo tiki-trail- são removidos.
 
 RENDERIZAÇÃO
 - O index.html carrega render-fix-v8.js depois do bundle principal.
-- O patch v8 mantém o renderer procedural original para plataformas e armadilhas, evitando desenhar tiles grandes fora da geometria física.
+- O patch v8 mantém o renderer procedural original para plataformas e armadilhas.
 - O patch também ajusta o apoio visual do jogador e de inimigos terrestres.
 
 GITHUB PAGES
@@ -34,5 +36,6 @@ GITHUB PAGES
 - Os caminhos de CSS, JavaScript, ícones e assets são relativos, compatíveis com publicação em subpasta do GitHub Pages.
 
 VALIDAÇÃO
-- A revisão de arquivos confirma que os caminhos do shell essencial existem no repositório.
-- A execução real do jogo em navegador, incluindo colisões, controles, instalação em dispositivos e funcionamento offline, ainda deve ser validada após a publicação.
+- Arquivos e caminhos do shell foram conferidos no repositório.
+- O comportamento de instalação precisa ser confirmado em Safari no iOS e Chrome/Edge no Android/desktop.
+- A execução real do jogo, controles, colisões e funcionamento offline ainda requer teste em navegador/dispositivo.
