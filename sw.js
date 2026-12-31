@@ -1,11 +1,11 @@
 "use strict";
 
 /*
- * Tiki Trail — cache v10
- * Instala primeiro o shell essencial. Sprites e demais recursos same-origin
- * entram no cache sob demanda, evitando uma instalação inicial muito pesada.
+ * Tiki Trail — cache v11
+ * Shell essencial pré-armazenado; sprites e demais recursos same-origin
+ * entram no cache sob demanda.
  */
-const CACHE_VERSION = "tiki-trail-v10";
+const CACHE_VERSION = "tiki-trail-v11";
 
 const APP_SHELL = [
   "./",
