@@ -15,8 +15,10 @@ ESTRUTURA PRINCIPAL
 - sw.js: cache offline
 - offline.html: fallback de navegação offline
 
-VERSÃO PWA V11
-- Cache atualizado para tiki-trail-v11.
+VERSÃO PWA V12
+- Cache atualizado para tiki-trail-v12.
+- A primeira fase recebeu acabamento visual procedural: tufos de relva, pequenas pedras/inclusões na terra e detalhes discretos nas extremidades das plataformas.
+- Os detalhes são desenhados sobre as plataformas existentes e não alteram dimensões, colisões, movimento ou progressão.
 - A instalação pré-armazena apenas o shell essencial.
 - Sprite sheets e demais recursos same-origin são armazenados sob demanda.
 - A primeira instalação fica mais leve; recursos já carregados continuam disponíveis offline.
